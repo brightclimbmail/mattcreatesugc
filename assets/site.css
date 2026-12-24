@@ -53,8 +53,8 @@ nav{display:flex;align-items:center;gap:26px}nav a:not(.btn){color:var(--ink);te
 .samples{background:var(--deep);color:#FFF4EC}
 .samples .vid figcaption{color:#DCC6B7}.samples .vid b{color:#fff;font-size:22px;letter-spacing:-.015em}
 #more{display:grid;gap:44px;margin-top:32px}
-#more .vid{display:grid;gap:4px;max-width:340px}
-@media(min-width:900px){#more{grid-template-columns:1fr 1fr;gap:48px}#more .vid{grid-template-columns:260px 1fr;gap:26px;max-width:none;align-items:end}}
+#more .vid{max-width:340px}
+@media(min-width:700px){#more{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:48px 40px}}
 .vid figcaption span{display:block}.vid .note{margin-top:8px}
 @media(min-width:900px){.services{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}}
 dl{margin:28px 0 0}@media(min-width:900px){dl{margin:0}}
