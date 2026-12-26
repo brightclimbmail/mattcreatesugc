@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mattcreatesugc.com/sitemap.xml
