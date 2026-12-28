@@ -51,6 +51,7 @@ p{margin:0}.in{max-width:1140px;margin:auto;padding-inline:20px}.pad{padding-blo
 footer{padding-block:28px;font-size:15px}
 dialog{border:3px solid var(--ink);border-radius:26px;padding:clamp(26px,5vw,46px);max-width:560px;width:calc(100% - 32px);color:var(--ink);background:var(--cream)}dialog::backdrop{background:#2a1408cc}dialog p{margin:16px 0}.to{font-weight:700;overflow-wrap:anywhere}
 .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.acts a{text-decoration:none}.acts form button{background:none;border:0;font:600 17px Outfit;text-decoration:underline;padding:12px;cursor:pointer;color:var(--ink)}
+.offer{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:start;border-top:2px solid var(--peach);margin-top:24px;padding-top:22px}.offer img{width:100%;display:block;border-radius:5px}.offer h3{font-size:20px}.offer p{margin:6px 0 4px;font-size:17px;line-height:1.45}.offer a{color:inherit;font-weight:700;display:inline-block;padding-block:10px}
 @media(max-width:820px){.hero .g,.why .g,.wk .g,.look .g,.me .g,.faq .in{grid-template-columns:minmax(0,1fr)}.wk .g>div+div{border-left:0;border-top:3px solid var(--ink)}.phone{width:270px}.cap span{font-size:18px}.pages{order:2;height:112vw;max-height:620px}}
 @media(max-width:520px){.row{border-radius:26px;flex-direction:column}.signup input[type=email]{padding:12px 16px}.hero .t>p{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -94,7 +95,7 @@ dialog{border:3px solid var(--ink);border-radius:26px;padding:clamp(26px,5vw,46p
   </form></div></section>
 </main>
 <footer class="in">MattCreatesUGC. Not affiliated with Fiverr or CapCut.<br><a href="https://brightclimb.com" target="_blank" rel="noopener" style="color:inherit;display:inline-block;padding-block:6px">Powered by Bright Climb</a></footer>
-<dialog id="thanks" aria-labelledby="th"><h2 id="th">Your guide is ready.</h2><p>I'm also emailing it to <span class="to">your inbox</span>, with a list of the gear I use. If you don't see it, check spam or promotions.</p><div class="acts"><a class="go" href="/guide.pdf" target="_blank" rel="noopener">Open the guide</a><form method="dialog"><button>Close</button></form></div></dialog>
+<dialog id="thanks" aria-labelledby="th"><h2 id="th">Your guide is ready.</h2><p>I'm also emailing it to <span class="to">your inbox</span>, with a list of the gear I use. If you don't see it, check spam or promotions.</p><div class="acts"><a class="go" href="/guide.pdf" target="_blank" rel="noopener">Open the guide</a><form method="dialog"><button>Close</button></form></div><div class="offer"><img src="/assets/book.webp" width="360" height="466" loading="lazy" alt=""><div><h3>Is your gig live, or going live this week?</h3><p>The Fiverr UGC Playbook shows you what to say, what to charge and how to get repeat orders. It’s $19, or $14 for the first 25 buyers with code <b>FOUNDING25</b>.</p><a href="/Fiverrguide/?utm_source=thankyou">See the Playbook</a></div></div></dialog>
 <script src="form.js"></script>
 <script>{
 const S=[['Hook',"I didn't expect this to fix my messy desk.",3],['Show it','Use it on camera. Get close.',7],['Result','Now the mess is gone, and it took a minute.',3],['Ask','If your desk looks like mine did, try it.',2]];
