@@ -56,14 +56,15 @@
 
   // ---- shop: a product without a checkout link is hidden on the live site ----
   const live = location.hostname === S.host;
+  const go = (a, url) => { a.href = url; if (!url.startsWith("/")) { a.target = "_blank"; a.rel = "noopener"; } };
   document.querySelectorAll("[data-product]").forEach(li => {
     const url = S.shop[li.dataset.product], a = li.querySelector("a");
     a.textContent += `, ${a.dataset.price}`;
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; a.addEventListener("click", () => track("buy-" + li.dataset.product)); }
+    if (url) { go(a, url); a.addEventListener("click", () => track("buy-" + li.dataset.product)); }
     else if (live) li.remove();
     else a.after(el("span", "soon", "Preview only: suggested price, not on sale yet"));
   });
-  document.querySelectorAll("[data-product-link]").forEach(a => { a.href = S.shop[a.dataset.productLink]; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll("[data-product-link]").forEach(a => { go(a, S.shop[a.dataset.productLink]); });
 
   // ---- inquiry form ----
   const form = $("form"), msg = $("msg");
