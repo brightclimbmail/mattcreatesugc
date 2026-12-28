@@ -1,4 +1,4 @@
-/* Signup form. Sends to Kit only on the hosts listed in <body data-live="host1 host2">.
+/* Signup form. Sends to MailerLite only on the hosts listed in <body data-live="host1 host2">.
    Anywhere else it is a preview: nothing is sent, but the thank-you step still shows. */
 (() => {
   const live = (document.body.dataset.live || '').split(/\s+/).includes(location.hostname);
@@ -21,18 +21,18 @@
       const bot = form.elements.website.value;
       const data = new FormData(form);
       data.delete('website');
-      data.set('email_address', email);
-      data.set('fields[source]', (q.get('utm_source') || 'direct').slice(0, 60));
-      data.set('fields[campaign]', (q.get('utm_campaign') || '').slice(0, 60));
+      data.set('fields[email]', email);
+      data.set('fields[signup_source]', (q.get('utm_source') || 'direct').slice(0, 60));
+      data.set('ml-submit', '1');
+      data.set('anticsrf', 'true');
 
       btn.disabled = true; btn.textContent = 'Sending...';
       try {
         if (live && !bot) {
           const r = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          // MailerLite answers 200 even when it refuses a signup, so trust only its "success" field.
           const j = await r.json().catch(() => ({}));
-          // Kit holds some signups until the visitor passes its own bot check. Send them there to finish.
-          if (j.status === 'quarantined' && /^https:\/\/app\.kit\.com\//.test(j.url || '')) { location.href = j.url; return; }
-          if (!r.ok || j.status !== 'success') throw new Error('kit');
+          if (!r.ok || j.success !== true) throw new Error('signup');
         }
         done(email);
       } catch (err) {
