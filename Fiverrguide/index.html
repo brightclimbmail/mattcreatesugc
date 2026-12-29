@@ -28,6 +28,8 @@
 .dark{background:var(--ink);color:#fff}.dark:hover{background:#3A2A20;color:#fff}
 .pb-hero .btn,.pb-end .btn{min-height:60px;padding:0 30px;font-size:19px}
 .under{margin-top:14px;max-width:32em}
+.addon{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;max-width:33em;margin-top:24px;padding:14px 16px;background:#fff;border-radius:12px;font-size:16px;font-weight:500;line-height:1.4;cursor:pointer}
+.addon[hidden]{display:none}.addon input{width:24px;height:24px;min-height:0;margin:0;padding:0;accent-color:var(--ink);cursor:pointer}
 .pb-hero .book{width:min(88%,400px);height:auto;justify-self:center;display:block;margin-top:24px}
 .pb-hero :focus-visible,.pb-end :focus-visible{outline-color:var(--ink)}
 .chat{background:#fff}.chat .g{display:grid;gap:36px;align-items:center}
@@ -63,7 +65,8 @@
     <div>
       <h1><span class="cap">Your gig is live.</span><br><span class="cap">Now get clients</span><br><span class="cap hot">who come back.</span></h1>
       <p class="lead">The Fiverr UGC Playbook shows you what to say, what to charge and how to deliver, so one small order can turn into the next one.</p>
-      <div class="row"><a class="btn dark" id="buy" href="https://payhip.com/buy?link=gHyRT">Get the Playbook, $19</a></div>
+      <label class="addon" id="addon" hidden><input type="checkbox" autocomplete="off"><span>Add 14 messages for pitching brands yourself, plus a rate sheet and tracker. <b id="addon-price"></b></span></label>
+      <div class="row"><a class="btn dark" id="buy" data-buy href="https://payhip.com/buy?link=gHyRT">Get the Playbook, $19</a></div>
       <p class="under"><b>First 25 buyers pay $14</b> with code <b>FOUNDING25</b>. It’s a 26-page PDF you download right after you pay.</p>
     </div>
     <img class="book" src="book.webp" width="900" height="860" alt="The Fiverr UGC Playbook, with pages from the workbook behind it" fetchpriority="high">
@@ -127,7 +130,7 @@
 <section class="pb-end" id="end" aria-labelledby="end-h"><div class="wrap">
   <h2 id="end-h">Start with Day 1 tonight</h2>
   <p>Day 1 is a tune-up of your gig’s title and tags. It’s the first box in the workbook.</p>
-  <a class="btn dark" href="https://payhip.com/buy?link=gHyRT">Get the Playbook, $19</a>
+  <a class="btn dark" data-buy href="https://payhip.com/buy?link=gHyRT">Get the Playbook, $19</a>
   <p class="under">First 25 buyers pay $14 with code <b>FOUNDING25</b>.</p>
 </div></section>
 </main>
@@ -135,10 +138,25 @@
   <p><a href="/">Home</a> <a href="/learn/">Free guide</a> <a href="mailto:mattcreatesugc1@gmail.com">mattcreatesugc1@gmail.com</a></p>
   <p>© 2026 Matt Creates UGC. Not affiliated with Fiverr or CapCut.<br><a href="https://brightclimb.com" target="_blank" rel="noopener">Powered by Bright Climb</a></p>
 </footer>
-<div class="bar" id="bar"><a class="btn" href="https://payhip.com/buy?link=gHyRT">Get the Playbook, $19</a></div>
+<div class="bar" id="bar"><a class="btn" data-buy href="https://payhip.com/buy?link=gHyRT">Get the Playbook, $19</a></div>
 <dialog id="page" aria-label="Sample page"><button class="x" type="button">Close</button><img alt=""></dialog>
+<script src="/config.js"></script>
 <script>
 (() => {
+  // Optional add-on: when ticked, every buy button sends both products to checkout.
+  const add = window.SITE && SITE.addon, box = document.getElementById("addon");
+  if (add && add.key) {
+    const tick = box.querySelector("input"), buttons = [...document.querySelectorAll("[data-buy]")].map(a => ({ a, href: a.href, text: a.textContent }));
+    const update = () => buttons.forEach(b => {
+      b.a.href = tick.checked ? `https://payhip.com/buy?cart_links[]=${add.playbookKey}&cart_links[]=${add.key}` : b.href;
+      b.a.textContent = tick.checked ? `Get both, ${add.total}` : b.text;
+    });
+    document.getElementById("addon-price").textContent = `${add.price} today, normally ${add.normally}.`;
+    box.hidden = false;
+    tick.addEventListener("change", update);
+    addEventListener("pageshow", update);
+  }
+
   const d = document.getElementById("page"), img = d.querySelector("img");
   document.querySelectorAll(".pages a").forEach(a => a.addEventListener("click", e => {
     if (e.metaKey || e.ctrlKey) return;
