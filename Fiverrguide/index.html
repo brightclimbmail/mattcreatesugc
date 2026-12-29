@@ -67,7 +67,7 @@
       <p class="lead">The Fiverr UGC Playbook shows you what to say, what to charge and how to deliver, so one small order can turn into the next one.</p>
       <label class="addon" id="addon" hidden><input type="checkbox" autocomplete="off"><span>Add 14 COPY AND PASTE brand pitches, built to GET YOU PAID, plus a rate sheet and tracker. <b id="addon-price"></b></span></label>
       <div class="row"><a class="btn dark" id="buy" data-buy href="https://payhip.com/buy?link=gHyRT">Get the Playbook, $19</a></div>
-      <p class="under"><b>First 25 buyers pay $14</b> with code <b>FOUNDING25</b>. It’s a 26-page PDF you download right after you pay.</p>
+      <p class="under"><b>First 25 buyers pay <span data-code>$14</span></b> with code <b>FOUNDING25</b>. It’s a 26-page PDF you download right after you pay.</p>
     </div>
     <img class="book" src="book.webp" width="900" height="860" alt="The Fiverr UGC Playbook, with pages from the workbook behind it" fetchpriority="high">
   </div>
@@ -131,7 +131,7 @@
   <h2 id="end-h">Start with Day 1 tonight</h2>
   <p>Day 1 is a tune-up of your gig’s title and tags. It’s the first box in the workbook.</p>
   <a class="btn dark" data-buy href="https://payhip.com/buy?link=gHyRT">Get the Playbook, $19</a>
-  <p class="under">First 25 buyers pay $14 with code <b>FOUNDING25</b>.</p>
+  <p class="under">First 25 buyers pay <span data-code>$14</span> with code <b>FOUNDING25</b>.</p>
 </div></section>
 </main>
 <footer class="wrap">
@@ -147,10 +147,13 @@
   const add = window.SITE && SITE.addon, box = document.getElementById("addon");
   if (add && add.key) {
     const tick = box.querySelector("input"), buttons = [...document.querySelectorAll("[data-buy]")].map(a => ({ a, href: a.href, text: a.textContent }));
-    const update = () => buttons.forEach(b => {
-      b.a.href = tick.checked ? `https://payhip.com/buy?cart_links[]=${add.playbookKey}&cart_links[]=${add.key}` : b.href;
-      b.a.textContent = tick.checked ? `Get both, ${add.total}` : b.text;
-    });
+    const update = () => {
+      document.querySelectorAll("[data-code]").forEach(n => { n.textContent = tick.checked ? `${add.withCode} for both` : "$14"; });
+      buttons.forEach(b => {
+        b.a.href = tick.checked ? `https://payhip.com/buy?cart_links[]=${add.playbookKey}&cart_links[]=${add.key}` : b.href;
+        b.a.textContent = tick.checked ? `Get both, ${add.total}` : b.text;
+      });
+    };
     document.getElementById("addon-price").textContent = `ONLY ${add.price} now, normally ${add.normally}.`;
     box.hidden = false;
     tick.addEventListener("change", update);
