@@ -41,10 +41,11 @@
     <p><b>For Playbook buyers</b></p>
     <h2 id="kit-h">Add the Recurring Client Toolkit</h2>
     <p class="say">The Playbook helps you win the order. The Toolkit helps you turn that client into weekly or monthly work.</p>
-    <ul><li>20 messages to copy and paste</li><li>A package builder worksheet for working out your monthly price</li><li>A 30-day plan to follow</li></ul>
+    <ul><li>20 messages to copy and paste</li><li>A package builder worksheet to determine your monthly pricing</li><li>A 30-day action plan</li></ul>
     <p class="price"><b data-price>$29.25</b> instead of <span data-normally>$39</span></p>
     <a class="btn" id="get" href="https://payhip.com/b/92pUu">Get the Toolkit, <span data-price>&nbsp;$29.25</span></a>
     <p class="code" id="code" hidden>Use code <b></b> at checkout.</p>
+    <p class="small">Seeing <span data-normally>$39</span>? Open the Learn More box on your Payhip download page to get your <span data-price>$29.25</span> price.</p>
     <button class="no" type="button" id="no">No thanks, I’ll check my email for my download.</button>
     <p class="small">It works best once you have at least one happy client. All sales are final. Results depend on your work and your clients.</p>
   </div>
@@ -59,7 +60,7 @@
   if (t) {
     $("get").href = t.url;
     document.querySelectorAll("[data-price]").forEach(n => { n.textContent = n.closest(".btn") ? "\u00a0" + t.price : t.price; });
-    document.querySelector("[data-normally]").textContent = t.normally;
+    document.querySelectorAll("[data-normally]").forEach(n => { n.textContent = t.normally; });
     if (t.code) { $("code").querySelector("b").textContent = t.code; $("code").hidden = false; }
   }
   $("no").addEventListener("click", () => { $("offer").hidden = true; $("bye").hidden = false; $("bye").focus(); scrollTo(0, 0); });
