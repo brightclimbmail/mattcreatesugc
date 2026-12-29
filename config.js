@@ -12,5 +12,5 @@ window.SITE = {
   },
   // Tick box on the Playbook page that adds the templates to the order.
   // key = the code at the end of the templates' Payhip link (payhip.com/b/KEY). Blank = no tick box.
-  addon: { playbookKey: "gHyRT", key: "", price: "$6", normally: "$9", total: "$25" },
+  addon: { playbookKey: "gHyRT", key: "", price: "$5", normally: "$9", total: "$23.95" },
 };
