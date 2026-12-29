@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your order is in | Matt Creates UGC</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF4EC">
+<link rel="icon" href="/assets/icon.png">
+<link rel="preload" href="/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.in{max-width:1000px;margin-inline:auto;padding-inline:20px}
+.got{padding-block:16px 36px}.got h1{font-size:clamp(34px,8.6vw,54px)}
+.got p{font-size:19px;margin-top:20px;max-width:34em}.got .help{font-size:16px;color:var(--mute);margin-top:10px}
+.kitbox{background:var(--orange);padding-block:40px 48px;overflow:clip}
+.kitbox .g{display:grid;gap:20px}
+.kitbox img{width:min(66%,320px);height:auto;display:block;justify-self:center}
+.kitbox h2{margin-top:6px}.kitbox .say{font-size:19px;font-weight:500;margin-top:14px;max-width:32em}
+.kitbox ul{padding-left:20px;margin:18px 0 0;font-size:18px}.kitbox li{margin-top:8px}
+.price{font-size:20px;margin-top:22px}.price b{font-size:32px;font-weight:850;letter-spacing:-.03em;margin-right:8px}
+.kitbox .btn{background:var(--ink);color:#fff;min-height:60px;padding:0 30px;font-size:19px;margin-top:16px}.kitbox .btn:hover{background:#3A2A20;color:#fff}
+.no{display:block;border:0;background:none;padding:14px 0;margin-top:6px;color:var(--ink);font:600 17px Figtree,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.kitbox :focus-visible{outline-color:var(--ink)}.small{font-size:15px;margin-top:10px;max-width:36em}.code{margin-top:12px}
+.done-msg{padding-block:28px 56px;font-size:19px}
+[hidden]{display:none!important}
+@media(min-width:860px){.got{padding-block:24px 48px}.kitbox{padding-block:64px}.kitbox .g{grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}.kitbox img{order:2;width:100%;max-width:430px}}
+</style>
+</head>
+<body>
+<header class="top in"><a class="name" href="/">Matt Creates UGC</a></header>
+<main>
+<section class="got" style="padding-top:16px"><div class="in">
+  <h1><span class="cap">Your order</span> <span class="cap hot">is in.</span></h1>
+  <p><b>Your download link is in your email.</b> It comes from Payhip, the store I use. If you don’t see it, check spam or Promotions.</p>
+  <p class="help">Still nothing after a few minutes? <a href="mailto:mattcreatesugc1@gmail.com?subject=My%20download">Email me</a> and I’ll help.</p>
+</div></section>
+<section class="kitbox" id="offer" aria-labelledby="kit-h"><div class="in g">
+  <img src="toolkit.webp" width="800" height="676" alt="The Recurring Client Toolkit, with two of its pages behind it">
+  <div>
+    <p><b>For Playbook buyers</b></p>
+    <h2 id="kit-h">Add the Recurring Client Toolkit</h2>
+    <p class="say">The Playbook helps you win the order. The Toolkit helps you turn that client into weekly or monthly work.</p>
+    <ul><li>20 messages to copy and paste</li><li>A package builder worksheet for working out your monthly price</li><li>A 30-day plan to follow</li></ul>
+    <p class="price"><b data-price>$29.25</b> instead of <span data-normally>$39</span></p>
+    <a class="btn" id="get" href="https://payhip.com/b/92pUu">Get the Toolkit, <span data-price>&nbsp;$29.25</span></a>
+    <p class="code" id="code" hidden>Use code <b></b> at checkout.</p>
+    <button class="no" type="button" id="no">No thanks, I’ll check my email for my download.</button>
+    <p class="small">It works best once you have at least one happy client. All sales are final. Results depend on your work and your clients.</p>
+  </div>
+</div></section>
+<p class="done-msg in" id="bye" tabindex="-1" hidden>All set. Look for the email from Payhip, and you can close this page.</p>
+</main>
+<footer class="in" style="display:block"><p>© 2026 Matt Creates UGC. Not affiliated with Fiverr.<br><a href="https://brightclimb.com" target="_blank" rel="noopener">Powered by Bright Climb</a></p></footer>
+<script src="/config.js"></script>
+<script>
+(() => {
+  const t = window.SITE && SITE.toolkit, $ = id => document.getElementById(id);
+  if (t) {
+    $("get").href = t.url;
+    document.querySelectorAll("[data-price]").forEach(n => { n.textContent = n.closest(".btn") ? "\u00a0" + t.price : t.price; });
+    document.querySelector("[data-normally]").textContent = t.normally;
+    if (t.code) { $("code").querySelector("b").textContent = t.code; $("code").hidden = false; }
+  }
+  $("no").addEventListener("click", () => { $("offer").hidden = true; $("bye").hidden = false; $("bye").focus(); scrollTo(0, 0); });
+})();
+</script>
+</body>
+</html>
