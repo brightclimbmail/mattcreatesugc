@@ -93,9 +93,9 @@
     btn.disabled = true; btn.textContent = "Sending"; msg.className = "msg"; msg.textContent = "";
     try {
       const r = await fetch(S.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...d, came_from: ref || document.referrer || "direct", _subject: `UGC inquiry from ${d.name}`, _template: "table" }) });
+        body: JSON.stringify({ access_key: S.formKey, subject: `UGC inquiry from ${d.name}`, from_name: "mattcreatesugc.com", ...Object.fromEntries(Object.entries(d).filter(([k, v]) => k !== "_honey" && v)), came_from: ref || document.referrer || "direct" }) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === "false") throw new Error("not sent");
+      if (!r.ok || String(j.success) !== "true") throw new Error("not sent");
       track("inquiry-sent"); finish();
     } catch (err) {
       track("inquiry-failed");
