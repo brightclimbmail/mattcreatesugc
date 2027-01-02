@@ -1,14 +1,8 @@
 (() => {
   const S = window.SITE, V = window.VIDEOS || [], $ = id => document.getElementById(id);
 
-  // ---- tracking: page visits plus named events, no cookies ----
-  const track = name => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} };
-  if (S.goatcounter && location.hostname !== "localhost") {
-    const s = document.createElement("script");
-    s.async = true; s.src = "https://gc.zgo.at/count.js";
-    s.dataset.goatcounter = `https://${S.goatcounter}.goatcounter.com/count`;
-    document.head.append(s);
-  }
+  // ---- tracking: named events, counted by assets/track.js ----
+  const track = name => window.bcTrack && window.bcTrack(name);
   document.querySelectorAll("[data-out]").forEach(a => a.addEventListener("click", () => track("click-" + a.dataset.out)));
 
   // Where the visitor came from: ?ref=brand-name on a pitch link, or utm_source
@@ -96,7 +90,7 @@
         body: JSON.stringify({ access_key: S.formKey, subject: `UGC inquiry from ${d.name}`, from_name: "mattcreatesugc.com", ...Object.fromEntries(Object.entries(d).filter(([k, v]) => k !== "_honey" && v)), came_from: ref || document.referrer || "direct" }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== "true") throw new Error("not sent");
-      track("inquiry-sent"); finish();
+      track("form-sent"); finish();
     } catch (err) {
       track("inquiry-failed");
       const body = `Name: ${d.name}\nEmail: ${d.email}\nProduct: ${d.product}\nNeed: ${d.need}\n\n${d.message}`;

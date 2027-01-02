@@ -33,6 +33,7 @@
           // MailerLite answers 200 even when it refuses a signup, so trust only its "success" field.
           const j = await r.json().catch(() => ({}));
           if (!r.ok || j.success !== true) throw new Error('signup');
+          window.bcTrack?.('guide-signup');
         }
         done(email);
       } catch (err) {

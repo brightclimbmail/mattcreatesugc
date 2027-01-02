@@ -3,7 +3,6 @@ window.SITE = {
   email: "mattcreatesugc1@gmail.com",
   formEndpoint: "https://api.web3forms.com/submit",
   formKey: "11e47114-3f0e-4da0-8e05-362854e8d8f2",   // Web3Forms key, public by design. Delivers to the email above.
-  goatcounter: "",      // GoatCounter site code, e.g. "mattcreatesugc". Blank = no tracking.
   // Where each product button goes. The Playbook has its own page, which links to checkout.
   // A product with a blank link stays hidden on the live site and shows as "not on sale yet" in previews.
   shop: {
